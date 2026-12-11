@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "intro": {
+    "enabled": true,
+    "show": "first_launch",
+    "native_ad": true,
+    "interstitial": {
+      "enabled": true,
+      "every_clicks": 2
+    },
+    "slides": [
+      {
+        "title": "Binge-worthy short dramas",
+        "subtitle": "Gripping stories told in 1–2 minute episodes."
+      },
+      {
+        "title": "Swipe up for the next episode",
+        "subtitle": "Full-screen, vertical and made for your phone."
+      },
+      {
+        "title": "Save it, continue anytime",
+        "subtitle": "Add dramas to My List and pick up right where you left off."
+      }
+    ]
+  },
+  "ads": {
+    "enabled": true,
+    "android": {
+      "rewarded": "ca-app-pub-3940256099942544/5224354917",
+      "interstitial": "ca-app-pub-3940256099942544/1033173712",
+      "native": "ca-app-pub-3940256099942544/2247696110"
+    },
+    "ios": {
+      "rewarded": "ca-app-pub-3940256099942544/1712485313",
+      "interstitial": "ca-app-pub-3940256099942544/4411468910",
+      "native": "ca-app-pub-3940256099942544/3986624511"
+    },
+    "rewarded": {
+      "enabled": true
+    },
+    "interstitial": {
+      "enabled": true,
+      "every_episodes": 3,
+      "every_clicks": 4,
+      "min_interval_seconds": 90,
+      "first_after_seconds": 60,
+      "in_for_you": true,
+      "count_clicks_on": [
+        "open_series",
+        "play",
+        "back"
+      ]
+    },
+    "native": {
+      "enabled": true
+    }
+  },
+  "unlock": {
+    "free_episodes": 8,
+    "coins_per_episode": 30,
+    "allow_rewarded_ad": true,
+    "episodes_per_rewarded_ad": 2,
+    "allow_coins": true,
+    "series_overrides": {
+      "the_billionaires_lost_love": {
+        "free_episodes": 12
+      }
+    }
+  },
+  "vip": {
+    "enabled": true,
+    "entitlement": "vip",
+    "offering": "vip"
+  },
+  "coins": {
+    "enabled": true,
+    "offering": "coins",
+    "packs": {
+      "coins_100": 100,
+      "coins_300": 330,
+      "coins_700": 800,
+      "coins_1500": 1800
+    }
+  },
+  "roas": {
+    "log_ad_revenue_to_firebase_manually": false
+  },
+  "content": {
+    "featured_series": [
+      "an-affair-with-my-boss"
+    ],
+    "hidden_series": [
+      "im_obsessed_with_my_boss_part_1",
+      "im_obsessed_with_my_boss_part_2"
+    ]
+  }
+}
