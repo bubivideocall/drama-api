@@ -15,7 +15,8 @@
     "native_ad": true,
     "interstitial": {
       "enabled": true,
-      "every_clicks": 2
+      "every_clicks": 2,
+      "wait_seconds": 3
     },
     "slides": [
       {
@@ -54,6 +55,8 @@
     },
     "interstitial": {
       "enabled": true,
+      "format": "interstitial",
+      "fallback": true,
       "every_episodes": 3,
       "every_clicks": 4,
       "min_interval_seconds": 90,
@@ -67,6 +70,9 @@
     },
     "native": {
       "enabled": true
+    },
+    "native_fullscreen": {
+      "close_after_seconds": 3
     }
   },
   "unlock": {
