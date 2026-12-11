@@ -3,7 +3,7 @@
   "launch": {
     "organic": "intro",
     "marketing": "episode",
-    "unknown": "organic",
+    "unknown": "marketing",
     "episode": {
       "series": "an-affair-with-my-boss",
       "number": 1
