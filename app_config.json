@@ -33,6 +33,10 @@
       }
     ]
   },
+  "meta": {
+    "app_id": "",
+    "client_token": ""
+  },
   "ads": {
     "enabled": true,
     "android": {
