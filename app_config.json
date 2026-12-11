@@ -37,14 +37,19 @@
     "android": {
       "rewarded": "ca-app-pub-3940256099942544/5224354917",
       "interstitial": "ca-app-pub-3940256099942544/1033173712",
-      "native": "ca-app-pub-3940256099942544/2247696110"
+      "native": "ca-app-pub-3940256099942544/2247696110",
+      "rewarded_interstitial": "ca-app-pub-3940256099942544/5354046379"
     },
     "ios": {
       "rewarded": "ca-app-pub-3940256099942544/1712485313",
       "interstitial": "ca-app-pub-3940256099942544/4411468910",
-      "native": "ca-app-pub-3940256099942544/3986624511"
+      "native": "ca-app-pub-3940256099942544/3986624511",
+      "rewarded_interstitial": "ca-app-pub-3940256099942544/6978759866"
     },
     "rewarded": {
+      "enabled": true
+    },
+    "rewarded_interstitial": {
       "enabled": true
     },
     "interstitial": {
@@ -65,16 +70,12 @@
     }
   },
   "unlock": {
-    "free_episodes": 8,
+    "free_episodes": 2,
     "coins_per_episode": 30,
     "allow_rewarded_ad": true,
-    "episodes_per_rewarded_ad": 2,
+    "episodes_per_rewarded_ad": 1,
     "allow_coins": true,
-    "series_overrides": {
-      "the_billionaires_lost_love": {
-        "free_episodes": 12
-      }
-    }
+    "on_no_ad": "free"
   },
   "vip": {
     "enabled": true,
@@ -90,6 +91,24 @@
       "coins_700": 800,
       "coins_1500": 1800
     }
+  },
+  "daily_bonus": {
+    "enabled": true,
+    "rewards": [
+      10,
+      10,
+      15,
+      15,
+      20,
+      20,
+      25,
+      30,
+      50
+    ],
+    "double_with_ad": true,
+    "auto_popup": true,
+    "after_last_day": "stop",
+    "reset_on_miss": false
   },
   "roas": {
     "log_ad_revenue_to_firebase_manually": false
