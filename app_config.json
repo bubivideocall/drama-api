@@ -1,5 +1,14 @@
 {
   "version": 1,
+  "launch": {
+    "organic": "intro",
+    "marketing": "episode",
+    "unknown": "organic",
+    "episode": {
+      "series": "an-affair-with-my-boss",
+      "number": 1
+    }
+  },
   "intro": {
     "enabled": true,
     "show": "first_launch",
