@@ -55,7 +55,7 @@
     },
     "interstitial": {
       "enabled": true,
-      "format": "interstitial",
+      "format": "native",
       "fallback": true,
       "every_episodes": 3,
       "every_clicks": 4,
