@@ -60,8 +60,12 @@ import urllib.error
 BASE = "https://developer.huntshorts.ai/sdk/sdk/app"
 PKG = "com.dramahouse.shorts.drama"
 TIMEOUT = 30
-SLEEP = float(os.environ.get("HS_SLEEP", "0.35"))  # politeness delay between requests
-RETRIES = 3
+SLEEP = float(os.environ.get("HS_SLEEP", "0.9"))  # politeness delay between requests
+RETRIES = 6
+# The server rate-limits bursts and rejects the overflow with a generic
+# "Signature verification failed". These are the cooldowns (seconds) between
+# retries — long enough to ride out the throttle.
+BACKOFF = [5, 12, 25, 40, 60]
 
 
 # --------------------------------------------------------------------------- creds
@@ -131,7 +135,9 @@ def _post(endpoint: str, headers: dict, body: dict) -> dict:
         except Exception as e:  # noqa: BLE001 - retry any transient failure
             last = e
             if attempt < RETRIES:
-                time.sleep(SLEEP * attempt * 2)
+                wait = BACKOFF[min(attempt - 1, len(BACKOFF) - 1)]
+                print(f"    retry {attempt}/{RETRIES - 1} after {wait}s ({e})", flush=True)
+                time.sleep(wait)
     raise RuntimeError(f"{endpoint} failed after {RETRIES} tries: {last}")
 
 
@@ -148,7 +154,11 @@ def fetch_drama_list(c: dict) -> list[dict]:
             "data": {"current": current, "size": 12, "languageCodes": [c["lang"]],
                      "sortType": 4, "dataType": 1},
         }
-        d = _post("getDefaultDramasList", _headers(c, c["list"]), body)["data"]
+        try:
+            d = _post("getDefaultDramasList", _headers(c, c["list"]), body)["data"]
+        except Exception as e:  # noqa: BLE001 - keep the pages we already have
+            print(f"  list page {current} failed, stopping list early: {e}", flush=True)
+            break
         recs = d.get("records") or []
         pages = d.get("pages", pages)
         out.extend(recs)
