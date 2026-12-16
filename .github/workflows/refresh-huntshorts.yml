@@ -1,0 +1,58 @@
+name: Refresh HuntShorts catalog
+
+# Keeps dramas.json fresh. The playInfoUrl tokens expire in ~10-12 days, so we
+# re-crawl well inside that window. Also runnable by hand from the Actions tab.
+on:
+  schedule:
+    - cron: "0 3 */3 * *"   # 03:00 UTC every 3rd day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-huntshorts
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Crawl HuntShorts
+        env:
+          HS_UID: ${{ secrets.HS_UID }}
+          HS_APPID: ${{ secrets.HS_APPID }}
+          HS_LANG: ${{ secrets.HS_LANG }}
+          HS_LIST_SIG: ${{ secrets.HS_LIST_SIG }}
+          HS_LIST_NONCE: ${{ secrets.HS_LIST_NONCE }}
+          HS_LIST_TS: ${{ secrets.HS_LIST_TS }}
+          HS_LIST_TOKEN: ${{ secrets.HS_LIST_TOKEN }}
+          HS_EP_SIG: ${{ secrets.HS_EP_SIG }}
+          HS_EP_NONCE: ${{ secrets.HS_EP_NONCE }}
+          HS_EP_TS: ${{ secrets.HS_EP_TS }}
+          HS_EP_TOKEN: ${{ secrets.HS_EP_TOKEN }}
+          HS_CAT_SIG: ${{ secrets.HS_CAT_SIG }}
+          HS_CAT_NONCE: ${{ secrets.HS_CAT_NONCE }}
+          HS_CAT_TS: ${{ secrets.HS_CAT_TS }}
+          HS_CAT_TOKEN: ${{ secrets.HS_CAT_TOKEN }}
+        run: python huntshorts_crawler.py
+
+      - name: Commit refreshed catalog
+        run: |
+          git config user.name "huntshorts-bot"
+          git config user.email "noreply@github.com"
+          for f in dramas.json huntshorts.json categories.json; do
+            [ -f "$f" ] && git add "$f"
+          done
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "Refresh HuntShorts catalog ($(date -u +%Y-%m-%dT%H:%MZ))"
+            git push
+          fi

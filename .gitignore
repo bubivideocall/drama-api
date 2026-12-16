@@ -1,2 +1,5 @@
 video_list.txt
 video_summary.csv
+
+# HuntShorts local credentials (never commit)
+huntshorts_creds.json

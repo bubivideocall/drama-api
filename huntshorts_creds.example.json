@@ -1,0 +1,23 @@
+{
+  "uid": "PASTE_UID",
+  "appid": "95981463",
+  "lang": "en",
+  "list": {
+    "sig": "PASTE apisignature from a getDefaultDramasList call with size=12,sortType=4,dataType=1",
+    "nonce": "PASTE nonce",
+    "ts": "PASTE timestamp",
+    "token": "PASTE token"
+  },
+  "ep": {
+    "sig": "PASTE apisignature from a getDefaultDramasList call with size=1,sortType=1,dataType=0 (vid request)",
+    "nonce": "PASTE nonce",
+    "ts": "PASTE timestamp",
+    "token": "PASTE token"
+  },
+  "cat": {
+    "sig": "OPTIONAL apisignature from a getCategoryList call",
+    "nonce": "PASTE nonce",
+    "ts": "PASTE timestamp",
+    "token": "PASTE token"
+  }
+}
